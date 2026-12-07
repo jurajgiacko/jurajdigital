@@ -1,86 +1,103 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
+import Detect from "./Detect";
 
 export default function Hero() {
   const { t } = useLanguage();
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <section className="min-h-screen flex items-center relative overflow-hidden">
-      {/* Clean warm background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-stone-50 via-white to-orange-50/30" />
-
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-24 md:py-32 w-full">
-        <div className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20">
-          {/* Text Content */}
-          <div className="flex-1 text-center lg:text-left">
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-zinc-900 tracking-tight mb-6 animate-fade-in-up">
-              {t.hero.name}
+    <section className="pt-28 lg:pt-36">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="grid lg:grid-cols-12 gap-x-10 gap-y-14 items-center">
+          {/* Text */}
+          <div className="lg:col-span-8">
+            <p className="text-lg font-medium text-ash mb-5">{t.hero.name}</p>
+            <h1 className="text-[clamp(1.9rem,8.4vw,4rem)] lg:text-[clamp(3.25rem,5.5vw,4.25rem)] font-bold leading-[1.04] tracking-[-0.03em] mb-8">
+              {t.hero.headline.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
             </h1>
-
-            {/* Tagline as visual pills */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-8 animate-fade-in-up animation-delay-100">
-              <span className="px-4 py-2 bg-zinc-900 text-white rounded-full text-sm font-semibold tracking-wide">
-                Business
-              </span>
-              <span className="text-2xl text-zinc-300 font-light select-none">
-                &times;
-              </span>
-              <span className="px-4 py-2 bg-violet-600 text-white rounded-full text-sm font-semibold tracking-wide">
-                AI
-              </span>
-              <span className="text-2xl text-zinc-300 font-light select-none">
-                &times;
-              </span>
-              <span className="px-4 py-2 bg-emerald-600 text-white rounded-full text-sm font-semibold tracking-wide">
-                Sport
-              </span>
-            </div>
-
-            <p className="text-xl text-zinc-600 leading-relaxed max-w-lg mx-auto lg:mx-0 mb-10 animate-fade-in-up animation-delay-200">
-              {t.hero.subtitle}
+            <p className="text-lg sm:text-xl text-ash leading-relaxed max-w-[34rem] mb-10">
+              {t.hero.sub}
             </p>
-
-            <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start animate-fade-in-up animation-delay-300">
-              <button
-                onClick={() => scrollTo("projects")}
-                className="w-full sm:w-auto px-8 py-4 bg-zinc-900 text-white rounded-2xl font-medium hover:bg-zinc-700 transition-all duration-300 hover:shadow-xl hover:shadow-zinc-900/20 hover:-translate-y-0.5"
+            <div className="flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-4">
+              <Link
+                href="/#ponuka"
+                className="inline-flex justify-center px-7 py-4 bg-signal text-ink font-semibold hover:bg-paper transition-colors"
               >
-                {t.hero.cta_projects}
-              </button>
-              <button
-                onClick={() => scrollTo("contact")}
-                className="w-full sm:w-auto px-8 py-4 text-zinc-600 font-medium hover:text-zinc-900 transition-colors"
+                {t.hero.cta_offer}
+              </Link>
+              <Link
+                href="/#ako-to-bezi"
+                className="inline-flex justify-center py-2 font-medium text-paper underline decoration-line decoration-2 underline-offset-8 hover:decoration-signal transition-colors"
               >
-                {t.hero.cta_contact} &rarr;
-              </button>
+                {t.hero.cta_how}
+              </Link>
             </div>
           </div>
 
-          {/* Photo */}
-          <div className="flex-shrink-0 animate-fade-in-up">
-            <div className="relative">
-              <div className="w-72 h-72 lg:w-96 lg:h-96 rounded-3xl overflow-hidden bg-zinc-100 shadow-2xl shadow-zinc-900/10 rotate-2 hover:rotate-0 transition-transform duration-500">
-                <Image
-                  src="/images/juraj-giacko.png"
-                  alt="Juraj Giacko"
-                  fill
-                  className="object-cover object-top"
-                  priority
-                  sizes="(max-width: 1024px) 288px, 384px"
-                />
-              </div>
-              {/* Decorative elements */}
-              <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-emerald-100 rounded-2xl -z-10 rotate-6" />
-              <div className="absolute -top-4 -left-4 w-16 h-16 bg-violet-100 rounded-xl -z-10 -rotate-12" />
+          {/* Fotka s detekcnymi ramcekmi: plny = clovek, prerusovany = agenti */}
+          <div className="lg:col-span-4">
+            <div className="relative aspect-[2/3] w-full max-w-[22rem] mx-auto lg:ml-auto lg:mr-0">
+              <Image
+                src="/images/juraj-giacko.png"
+                alt="Juraj Giacko"
+                fill
+                className="object-cover"
+                priority
+                sizes="(max-width: 1024px) 352px, 352px"
+              />
+              <div className="absolute inset-0 bg-ink/15" />
+              <Detect
+                label={t.hero.tag_person}
+                delay="0.5s"
+                style={{ left: "15%", top: "14%", width: "78%", height: "83%" }}
+              />
+              <Detect
+                label={t.hero.tag_agents}
+                dashed
+                tagRight
+                delay="1s"
+                style={{ left: "44%", top: "46%", width: "48%", height: "23%" }}
+              />
             </div>
           </div>
         </div>
+
+        {/* Dokazy */}
+        <dl className="mt-20 lg:mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-line">
+          {t.proof.map((item) => (
+            <div
+              key={item.value}
+              className="py-8 sm:pr-8 border-b border-line lg:border-b-0 lg:border-l lg:first:border-l-0 lg:pl-8 lg:first:pl-0"
+            >
+              <dt className="text-3xl lg:text-4xl font-bold tracking-tight tabular-nums whitespace-nowrap mb-3">
+                {item.value}
+              </dt>
+              <dd className="text-ash leading-snug">
+                {item.label}
+                {item.note && (
+                  <span className="block text-sm mt-3">{item.note}</span>
+                )}
+                {item.link && (
+                  <a
+                    href={item.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-sm mt-3 underline underline-offset-4 hover:text-paper transition-colors"
+                  >
+                    {item.link.text}
+                  </a>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

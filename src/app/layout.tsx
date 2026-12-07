@@ -1,35 +1,37 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { LanguageProvider } from "@/components/LanguageProvider";
+import { translations } from "@/data/translations";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
+
+const { title, description } = translations.sk.meta;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://juraj.digital"),
-  title: "Juraj Giacko | Business × AI × Sport",
-  description:
-    "Transformujem biznisy. Budujem efektívne tímy. Staviam veci s AI. CEO VITAR Sport, ENERVIT CZ&SK. 12+ AI projektov — interné nástroje, hry, dashboardy.",
+  title,
+  description,
   keywords: [
     "Juraj Giacko",
     "VITAR Sport",
     "ENERVIT",
     "CEO",
-    "AI builder",
-    "vibe coding",
+    "AI-first firma",
+    "AI agenti",
+    "firemná pamäť",
     "e-commerce",
-    "sport business",
     "digital transformation",
-    "Cursor",
-    "AI projekty",
-    "business operator",
+    "workshop",
+    "prednášky",
   ],
   authors: [{ name: "Juraj Giacko", url: "https://juraj.digital" }],
   creator: "Juraj Giacko",
@@ -37,9 +39,8 @@ export const metadata: Metadata = {
     canonical: "https://juraj.digital",
   },
   openGraph: {
-    title: "Juraj Giacko | Business × AI × Sport",
-    description:
-      "Transformujem biznisy. Budujem efektívne tímy. Staviam veci s AI. CEO s builder mindsetom.",
+    title,
+    description,
     url: "https://juraj.digital",
     siteName: "Juraj Giacko",
     locale: "sk_SK",
@@ -50,15 +51,14 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Juraj Giacko — Business × AI × Sport",
+        alt: "Juraj Giacko: 6 ľudí. 20 AI agentov. Jedna firemná pamäť.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Juraj Giacko | Business × AI × Sport",
-    description:
-      "Transformujem biznisy. Budujem efektívne tímy. Staviam veci s AI. CEO s builder mindsetom.",
+    title,
+    description,
     images: ["/og-image.png"],
   },
   robots: {
@@ -81,26 +81,28 @@ export const metadata: Metadata = {
 // JSON-LD Structured Data
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Juraj Giacko",
+  "@type": "ProfilePage",
   url: "https://juraj.digital",
-  jobTitle: "CEO",
-  worksFor: {
-    "@type": "Organization",
-    name: "VITAR Sport",
+  mainEntity: {
+    "@type": "Person",
+    name: "Juraj Giacko",
+    url: "https://juraj.digital",
+    jobTitle: "CEO",
+    worksFor: {
+      "@type": "Organization",
+      name: "VITAR Sport",
+    },
+    knowsAbout: [
+      "E-commerce",
+      "AI",
+      "AI Agents",
+      "Digital Transformation",
+      "Team Management",
+    ],
+    sameAs: ["https://www.linkedin.com/in/jurajgiacko/"],
+    image: "https://juraj.digital/images/juraj-giacko.png",
+    description,
   },
-  knowsAbout: [
-    "E-commerce",
-    "AI",
-    "Sport Business",
-    "Digital Transformation",
-    "Team Management",
-    "Vibe Coding",
-  ],
-  sameAs: ["https://www.linkedin.com/in/jurajgiacko/"],
-  image: "https://juraj.digital/images/juraj-giacko.png",
-  description:
-    "CEO VITAR Sport. Transformujem biznisy, budujem efektívne tímy a staviam veci s AI.",
 };
 
 export default function RootLayout({
@@ -119,7 +121,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

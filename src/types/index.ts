@@ -1,101 +1,114 @@
 export type Language = "sk" | "en";
 
-export interface Project {
-  id: string;
-  name: string;
-  description: {
-    sk: string;
-    en: string;
-  };
-  category: "internal-tool" | "app" | "game" | "utility" | "web";
-  tech: string[];
-  level: number; // 0-5 inspired by vibecoded.cz
-  link?: string;
-  github?: string;
-  image?: string; // path to screenshot in /public/images/projects/
-  status: "live" | "prototype" | "internal" | "archived";
-}
+export type NoteTag = "podpora" | "marketing" | "obchod" | "financie" | "team";
 
-export interface ExperienceItem {
-  company: string;
-  role: {
-    sk: string;
-    en: string;
-  };
-  period: string;
-  description: {
-    sk: string;
-    en: string;
-  };
-  highlights: {
-    sk: string[];
-    en: string[];
-  };
-  current?: boolean;
+export interface Note {
+  slug: string;
+  title: string;
+  date: string; // YYYY-MM-DD
+  tag?: NoteTag;
+  draft?: boolean; // koncept: vidno ho len lokalne (next dev), na produkcii nie
+  intro?: string; // 2-3 vety: co sa stalo a jedno cislo
+  before?: string;
+  now?: string;
+  failed?: string;
+  prompt?: string;
+  faq?: { q: string; a: string }[];
 }
 
 export interface Translations {
+  meta: { title: string; description: string };
+  pending: string;
   nav: {
+    how: string;
+    offer: string;
+    talks: string;
+    notes: string;
     about: string;
-    experience: string;
-    projects: string;
     contact: string;
   };
   hero: {
-    greeting: string;
     name: string;
-    tagline: string;
-    subtitle: string;
-    cta_projects: string;
-    cta_contact: string;
+    headline: string[];
+    sub: string;
+    cta_offer: string;
+    cta_how: string;
+    tag_person: string;
+    tag_agents: string;
   };
-  about: {
+  proof: {
+    value: string;
+    label: string;
+    note?: string;
+    link?: { text: string; href: string };
+  }[];
+  problem: {
+    headline: string[];
+    text: string;
+    question: string;
+    cert: { tag: string; level: string; score: string; meta: string; verify: string; href: string };
+  };
+  how: {
     title: string;
-    bio: string;
-    pillars: {
-      business: { title: string; description: string };
-      sport: { title: string; description: string };
-      ai: { title: string; description: string };
-    };
-    stats: {
-      years: string;
-      projects: string;
-      brands: string;
-    };
+    items: { name: string; text: string }[];
+    tools: { title: string; groups: { label: string; items: string[] }[] };
+    credit: string;
   };
-  experience: {
+  offer: {
     title: string;
-    present: string;
+    intro: string;
+    items: { name: string; text: string; price?: string; price_note?: string }[];
+    capacity: string;
+    cta: string;
   };
-  projects: {
+  fit: {
     title: string;
-    subtitle: string;
-    tech_note: string;
-    filter_all: string;
-    categories: {
-      "internal-tool": string;
-      app: string;
-      game: string;
-      utility: string;
-      web: string;
-    };
-    status: {
-      live: string;
-      prototype: string;
-      internal: string;
-      archived: string;
-    };
-    view_project: string;
-    view_code: string;
+    yes_title: string;
+    yes: string[];
+    no_title: string;
+    no: string[];
   };
+  talks: {
+    title: string;
+    items: { name: string; text: string }[];
+    last: string;
+    cta: string;
+  };
+  notes: {
+    title: string;
+    sub: string;
+    teaser_title: string;
+    all: string;
+    tags: Record<NoteTag, string>;
+    draft: string;
+    missing: string;
+    before: string;
+    now: string;
+    failed: string;
+    prompt: string;
+    faq: string;
+    copy: string;
+    copied: string;
+    hints: { intro: string; before: string; now: string; failed: string; prompt: string; faq: string };
+    box: { title: string; text: string; cta_session: string; cta_how: string };
+  };
+  about: { title: string; text: string; tag: string };
+  faq: { title: string; items: { q: string; a: string }[] };
   contact: {
     title: string;
-    subtitle: string;
-    email_label: string;
-    connect: string;
+    reply: string;
+    name: string;
+    company: string;
+    email: string;
+    team: string;
+    interest: string;
+    interests: string[];
+    message: string;
+    send: string;
+    sending: string;
+    sent: string;
+    error: string;
+    privacy: string;
   };
-  footer: {
-    built_with: string;
-    rights: string;
-  };
+  footer: { built_with: string };
 }
