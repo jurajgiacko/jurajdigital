@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useLanguage } from "./LanguageProvider";
+import Arrow from "./Arrow";
 
 // Formular je odlozeny na v2 (Juraj 7. 12. 2026). Dovtedy je kontakt e-mail a LinkedIn.
 // Zapnutie: FORM_ENABLED na true a vo Verceli nastavit CONTACT_WEBHOOK_URL (README).
@@ -38,9 +39,9 @@ export default function Contact() {
       href="https://www.linkedin.com/in/jurajgiacko/"
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-3 text-lg font-medium underline decoration-line decoration-2 underline-offset-8 hover:decoration-signal transition-colors"
+      className="ulink contact-linkedin"
     >
-      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+      <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
       </svg>
       LinkedIn
@@ -48,29 +49,33 @@ export default function Contact() {
   );
 
   return (
-    <section id="kontakt" className="py-24 lg:py-32 border-t border-line">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="grid lg:grid-cols-12 gap-x-10 gap-y-12">
-          <div className="lg:col-span-5">
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.025em] mb-10">
-              {t.contact.title}
-            </h2>
-            {FORM_ENABLED && linkedin}
+    <section id="kontakt" className="contact">
+      {!FORM_ENABLED ? (
+        // Bez formulara je kontakt finale stranky: nadpis a e-mail ako najvacsie tlacidlo.
+        <div className="site-wrap">
+          <h2 className="contact-title" data-rv>
+            {t.contact.title}
+          </h2>
+          <a href={`mailto:${EMAIL}`} className="contact-mail" data-rv>
+            <span>{EMAIL}</span>
+            <i>
+              <Arrow />
+            </i>
+          </a>
+          <div className="contact-foot">
+            {linkedin}
+            <p className="contact-reply">{t.contact.reply}</p>
+          </div>
+        </div>
+      ) : (
+        <div className="site-wrap contact-form-grid">
+          <div>
+            <h2 className="contact-title">{t.contact.title}</h2>
+            {linkedin}
           </div>
 
-          <div className="lg:col-span-7">
-            {!FORM_ENABLED ? (
-              <div className="flex flex-col items-start gap-8">
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="text-2xl sm:text-4xl font-semibold tracking-tight underline decoration-signal decoration-2 underline-offset-8 hover:text-signal transition-colors break-all"
-                >
-                  {EMAIL}
-                </a>
-                {linkedin}
-                <p className="text-ash">{t.contact.reply}</p>
-              </div>
-            ) : status === "sent" ? (
+          <div>
+            {status === "sent" ? (
               <p
                 role="status"
                 className="text-2xl sm:text-3xl font-semibold tracking-tight"
@@ -150,7 +155,7 @@ export default function Contact() {
             )}
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

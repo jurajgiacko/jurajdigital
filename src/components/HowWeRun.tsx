@@ -1,66 +1,80 @@
 "use client";
 
-import { Fragment } from "react";
 import { useLanguage } from "./LanguageProvider";
 import Rich from "./Rich";
 
 export default function HowWeRun() {
   const { t } = useLanguage();
-  const last = t.how.items.length - 1;
+  // Prva polozka je firemna pamat, posledna je to, co este nefunguje. Medzi nimi su procesy.
+  const [memory, ...rest] = t.how.items;
+  const processes = rest.slice(0, -1);
+  const unfinished = rest[rest.length - 1];
 
   return (
-    <section id="ako-to-bezi" className="py-24 lg:py-32 border-t border-line">
-      <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.025em] mb-12 lg:mb-16">
+    <section id="ako-to-bezi" className="how">
+      <div className="site-wrap">
+        <h2 className="h2" data-rv>
           {t.how.title}
         </h2>
 
-        {/* Posledny riadok (co este nefunguje) ma prerusovanu ciaru: nie je hotove. */}
-        <dl>
-          {t.how.items.map((item, i) => (
-            <Fragment key={item.name}>
-              {/* Nastroje su pred poslednym riadkom: len nazvy, bez log. */}
-              {i === last && (
-                <div className="grid lg:grid-cols-12 gap-x-10 gap-y-4 py-7 border-t border-line">
-                  <dt className="lg:col-span-4 text-xl sm:text-2xl font-semibold tracking-tight">
-                    {t.how.tools.title}
-                  </dt>
-                  <dd className="lg:col-span-8 max-w-[38rem]">
-                    <ul className="space-y-3">
-                      {t.how.tools.groups.map((group) => (
-                        <li
-                          key={group.label}
-                          className="grid sm:grid-cols-[12rem_1fr] gap-x-6 gap-y-1 sm:items-baseline"
-                        >
-                          <span className="font-mono text-sm text-ash">
-                            {group.label}
-                          </span>
-                          <span className="text-lg leading-relaxed">
-                            {group.items.join(" · ")}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              )}
-              <div
-                className={`grid lg:grid-cols-12 gap-x-10 gap-y-2 py-7 border-t ${
-                  i === last ? "border-dashed border-signal" : "border-line"
-                }`}
-              >
-                <dt className="lg:col-span-4 text-xl sm:text-2xl font-semibold tracking-tight">
-                  {item.name}
-                </dt>
-                <dd className="lg:col-span-8 text-lg text-ash leading-relaxed max-w-[38rem]">
-                  <Rich text={item.text} />
-                </dd>
-              </div>
-            </Fragment>
+        {/* Pamat je stred, procesy z nej cerpaju. */}
+        <article className="how-mem" data-rv>
+          <h3>{memory.name}</h3>
+          <p>
+            <Rich text={memory.text} />
+          </p>
+          <div className="lock" />
+        </article>
+        <div className="how-wires" aria-hidden="true">
+          {processes.map((_, i) => (
+            <span key={i} />
           ))}
-        </dl>
+        </div>
+        <div className="how-procs">
+          {processes.map((item, i) => (
+            <article
+              key={i}
+              className="how-proc"
+              data-rv
+              style={{ ["--d" as string]: `${i * 80}ms` }}
+            >
+              <h3>{item.name}</h3>
+              <p>
+                <Rich text={item.text} />
+              </p>
+            </article>
+          ))}
+        </div>
 
-        <p className="mt-10 text-ash">{t.how.credit}</p>
+        {/* Nastroje: len nazvy, bez log. */}
+        <div className="how-tools" data-rv>
+          <h3>{t.how.tools.title}</h3>
+          <ul>
+            {t.how.tools.groups.map((group, i) => (
+              <li key={i}>
+                <span className="how-tools-label">{group.label}</span>
+                <span className="how-chips">
+                  {group.items.map((name) => (
+                    <b key={name}>{name}</b>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Co este nefunguje ma prerusovany ramcek: nie je hotove. */}
+        <div className="how-todo" data-rv>
+          <svg className="dash" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="100%" height="100%" />
+          </svg>
+          <h3>{unfinished.name}</h3>
+          <p>
+            <Rich text={unfinished.text} />
+          </p>
+        </div>
+
+        <p className="how-credit">{t.how.credit}</p>
       </div>
     </section>
   );

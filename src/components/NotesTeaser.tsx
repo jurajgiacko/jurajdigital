@@ -12,16 +12,11 @@ export default function NotesTeaser() {
   if (!visibleNotes.length) return null;
 
   return (
-    <section id="zapisnik" className="py-24 lg:py-32 border-t border-line">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.025em]">
-            {t.notes.teaser_title}
-          </h2>
-          <Link
-            href="/zapisnik"
-            className="font-medium underline decoration-line decoration-2 underline-offset-8 hover:decoration-signal transition-colors"
-          >
+    <section id="zapisnik" className="notes">
+      <div className="site-wrap">
+        <div className="notes-head">
+          <h2 className="h2">{t.notes.teaser_title}</h2>
+          <Link href="/zapisnik" className="ulink">
             {t.notes.all}
           </Link>
         </div>

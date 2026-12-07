@@ -13,9 +13,11 @@ import About from "@/components/About";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { useMotion } from "@/components/useMotion";
 
 export default function Home() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  useMotion(language);
 
   useEffect(() => {
     document.title = t.meta.title;

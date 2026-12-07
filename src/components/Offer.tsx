@@ -2,93 +2,100 @@
 
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
+import Arrow from "./Arrow";
 import Rich from "./Rich";
+
+const Check = () => (
+  <svg viewBox="0 0 22 22" aria-hidden="true">
+    <path d="M3.5 11.5 9 17 18.5 5.5" fill="none" stroke="currentColor" strokeWidth="2.6" />
+  </svg>
+);
+
+const Cross = () => (
+  <svg viewBox="0 0 22 22" aria-hidden="true">
+    <path d="M5 5 17 17M17 5 5 17" fill="none" stroke="currentColor" strokeWidth="2.6" />
+  </svg>
+);
 
 // Ponuka a "Pre koho" su jedina svetla cast webu: ponuka, podla ktorej sa clovek rozhoduje.
 export default function Offer() {
   const { t } = useLanguage();
 
   return (
-    <div className="on-paper bg-paper text-ink">
-      <section id="ponuka" className="pt-24 lg:pt-32 pb-20">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid lg:grid-cols-12 gap-x-10 gap-y-4 items-end mb-12 lg:mb-16">
-            <h2 className="lg:col-span-4 text-3xl sm:text-5xl font-bold tracking-[-0.025em]">
+    <div className="on-paper">
+      <section id="ponuka" className="offer">
+        <div className="site-wrap">
+          <div className="offer-head">
+            <h2 className="h2" data-rv>
               {t.offer.title}
             </h2>
-            <p className="lg:col-span-8 text-lg sm:text-xl text-zinc-600">
+            <p className="offer-intro" data-rv>
               {t.offer.intro}
             </p>
           </div>
 
-          <div className="border-t-2 border-ink">
-            {t.offer.items.map((item) => (
-              <div
-                key={item.name}
-                className="grid lg:grid-cols-12 gap-x-10 gap-y-3 py-8 border-b border-zinc-300 last:border-b-2 last:border-ink"
-              >
-                <h3 className="lg:col-span-4 text-xl sm:text-2xl font-semibold tracking-tight">
-                  {item.name}
+          {/* Cely riadok vedie na kontakt. */}
+          <div className="offer-list">
+            {t.offer.items.map((item, i) => (
+              <article key={i} className={`offer-row${item.price ? " offer-row--price" : ""}`}>
+                <h3 className="offer-name">
+                  <Link href="/#kontakt">{item.name}</Link>
                 </h3>
-                <p
-                  className={`text-lg text-zinc-600 leading-relaxed ${
-                    item.price ? "lg:col-span-5" : "lg:col-span-8 max-w-[38rem]"
-                  }`}
-                >
+                <p className="offer-text">
                   <Rich text={item.text} />
                 </p>
                 {/* Ceny su od 7. 12. 2026 vypnute. Stlpec sa ukaze, ked polozka dostane price. */}
                 {item.price && (
-                  <div className="lg:col-span-3 lg:text-right tabular-nums">
-                    <p className="text-2xl sm:text-3xl font-bold tracking-tight">
+                  <div className="offer-price">
+                    <p>
                       <Rich text={item.price} />
                     </p>
-                    {item.price_note && (
-                      <p className="mt-1 text-base text-zinc-600">
-                        {item.price_note}
-                      </p>
-                    )}
+                    {item.price_note && <p>{item.price_note}</p>}
                   </div>
                 )}
-              </div>
+                <span className="offer-go" aria-hidden="true">
+                  <Arrow />
+                </span>
+              </article>
             ))}
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mt-8">
-            <p className="text-lg font-medium max-w-[38rem]">
-              {t.offer.capacity}
-            </p>
-            <Link
-              href="/#kontakt"
-              className="inline-flex justify-center px-7 py-4 bg-ink text-paper font-semibold hover:bg-zinc-700 transition-colors shrink-0"
-            >
-              {t.offer.cta}
+          <div className="offer-foot">
+            <p className="offer-capacity">{t.offer.capacity}</p>
+            <Link href="/#kontakt" className="btn btn--ink" data-mag>
+              <span>{t.offer.cta}</span>
+              <i>
+                <Arrow />
+              </i>
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="pb-24 lg:pb-32">
-        <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.025em] mb-12">
+      <section className="fit">
+        <div className="site-wrap">
+          <h2 className="h2" data-rv>
             {t.fit.title}
           </h2>
-          <div className="grid lg:grid-cols-2 gap-x-10 gap-y-12">
+          <div className="fit-grid">
             {[
-              { title: t.fit.yes_title, items: t.fit.yes },
-              { title: t.fit.no_title, items: t.fit.no },
-            ].map((col) => (
-              <div key={col.title}>
-                <h3 className="text-xl sm:text-2xl font-semibold tracking-tight pb-5 border-b-2 border-ink">
-                  {col.title}
-                </h3>
+              { title: t.fit.yes_title, items: t.fit.yes, yes: true },
+              { title: t.fit.no_title, items: t.fit.no, yes: false },
+            ].map((col, c) => (
+              <div
+                key={c}
+                className={`fit-card${col.yes ? " fit-card--yes" : ""}`}
+                data-rv
+                style={{ ["--d" as string]: `${c * 110}ms` }}
+              >
+                <h3>{col.title}</h3>
                 <ul>
-                  {col.items.map((item) => (
-                    <li
-                      key={item}
-                      className="py-5 border-b border-zinc-300 text-lg text-zinc-600 leading-relaxed"
-                    >
-                      <Rich text={item} />
+                  {col.items.map((item, i) => (
+                    <li key={i}>
+                      {col.yes ? <Check /> : <Cross />}
+                      <span>
+                        <Rich text={item} />
+                      </span>
                     </li>
                   ))}
                 </ul>

@@ -2,37 +2,49 @@
 
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
+import Arrow from "./Arrow";
 
 export default function Talks() {
   const { t } = useLanguage();
 
   return (
-    <section id="prednasky" className="py-24 lg:py-32">
-      <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.025em] mb-12 lg:mb-16">
+    <section id="prednasky" className="talks">
+      <div className="site-wrap">
+        <h2 className="h2" data-rv>
           {t.talks.title}
         </h2>
 
-        <div>
-          {t.talks.items.map((item) => (
-            <div key={item.name} className="py-8 border-t border-line">
-              <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug max-w-4xl mb-3">
-                {item.name}
-              </h3>
-              <p className="text-lg text-ash leading-relaxed max-w-[38rem]">
-                {item.text}
-              </p>
-            </div>
+        {/* Kazda prednaska je titulny slajd: meno recnika, cislo slajdu, nazov. */}
+        <div className="talk-grid">
+          {t.talks.items.map((item, i) => (
+            <article
+              key={i}
+              className="talk"
+              data-rv
+              style={{ ["--d" as string]: `${i * 100}ms` }}
+            >
+              <div className="talk-slide">
+                <p className="talk-chrome" aria-hidden="true">
+                  <span>{t.hero.name}</span>
+                  <span>
+                    {i + 1}/{t.talks.items.length}
+                  </span>
+                </p>
+                <h3 className="talk-name">{item.name}</h3>
+                <div className="lock" />
+              </div>
+              <p className="talk-text">{item.text}</p>
+            </article>
           ))}
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 pt-8 border-t border-line">
-          <p className="text-lg text-ash">{t.talks.last}</p>
-          <Link
-            href="/#kontakt"
-            className="inline-flex justify-center px-7 py-4 bg-signal text-ink font-semibold hover:bg-paper transition-colors shrink-0"
-          >
-            {t.talks.cta}
+        <div className="talks-foot">
+          <p>{t.talks.last}</p>
+          <Link href="/#kontakt" className="btn" data-mag>
+            <span>{t.talks.cta}</span>
+            <i>
+              <Arrow />
+            </i>
           </Link>
         </div>
       </div>

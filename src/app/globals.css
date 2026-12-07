@@ -3,7 +3,7 @@
 /* Styl "Vrstva": farby a geometria z LinkedIn banneru (12/2026). */
 @theme {
   --color-ink: #0a0a0b;
-  --color-coal: #161618;
+  --color-coal: #121214;
   --color-line: #2a2a2e;
   --color-ash: #a1a1aa;
   --color-paper: #fafafa;
@@ -11,102 +11,1864 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-display);
   --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --ink: var(--color-ink);
+  --coal: var(--color-coal);
+  --coal-2: #1a1a1d;
+  --line: var(--color-line);
+  --ash: var(--color-ash);
+  --ash-2: #71717a;
+  --paper: var(--color-paper);
+  --signal: var(--color-signal);
+  --display: var(--font-display), system-ui, sans-serif;
+  --mono: var(--font-geist-mono), ui-monospace, monospace;
+  --gut: clamp(20px, 4.2vw, 60px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --hero-h: clamp(580px, calc(100svh - 190px), 760px);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 66px;
 }
 
 body {
-  background: var(--color-ink);
-  color: var(--color-paper);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: var(--color-signal);
-  color: var(--color-ink);
+  background: var(--signal);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-signal);
+  outline: 3px solid var(--signal);
   outline-offset: 3px;
 }
 
 .on-paper :focus-visible {
-  outline-color: var(--color-ink);
-}
-
-/* Detekcny ramcek: plny = clovek, prerusovany = agent alebo vec, ktora este nie je hotova. */
-.detect {
-  position: absolute;
-  border: 3px solid var(--color-signal);
-  animation: lock-on 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.detect-dash {
-  border-style: dashed;
-}
-
-.detect-tag {
-  position: absolute;
-  left: -3px;
-  bottom: 100%;
-  background: var(--color-signal);
-  color: var(--color-ink);
-  font: 600 0.8125rem/1 var(--font-geist-mono), ui-monospace, monospace;
-  padding: 5px 8px;
-  white-space: nowrap;
-}
-
-.detect-tag-right {
-  left: auto;
-  right: -3px;
-}
-
-@keyframes lock-on {
-  from {
-    opacity: 0;
-    transform: scale(1.08);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  outline-color: var(--ink);
 }
 
 /* Veta, ktora caka na potvrdenie (Rich.tsx), a chybajuca cast konceptu v Zapisniku. */
 .pending {
   background: transparent;
   color: inherit;
-  outline: 2px dashed var(--color-signal);
+  outline: 2px dashed var(--signal);
   outline-offset: 3px;
 }
 
 .pending-tag {
   margin-left: 0.5em;
   letter-spacing: 0;
-  background: var(--color-signal);
-  color: var(--color-ink);
-  font: 600 0.75rem/1 var(--font-geist-mono), ui-monospace, monospace;
+  background: var(--signal);
+  color: var(--ink);
+  font: 600 0.75rem/1 var(--mono);
   padding: 3px 6px;
   white-space: nowrap;
   vertical-align: 0.1em;
 }
 
 .on-paper .pending {
-  outline-color: var(--color-ink);
+  outline-color: var(--ink);
+}
+
+/* ---------- Spolocne stavebne prvky ---------- */
+
+.site-wrap {
+  width: min(calc(100% - 2 * var(--gut)), 1200px);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(2.2rem, 4.7vw, 4.3rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.on-paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Popisok detekcie: rovnaky ako na LinkedIn banneri. */
+.tag {
+  position: absolute;
+  left: -2px;
+  bottom: 100%;
+  background: var(--signal);
+  color: var(--ink);
+  font: 600 13px/1 var(--mono);
+  padding: 6px 9px;
+  white-space: nowrap;
+}
+
+.tag--right {
+  left: auto;
+  right: -2px;
+}
+
+.tag-num {
+  display: inline-block;
+  min-width: 4ch;
+  text-align: right;
+}
+
+/* Plny ramcek s hrubsimi rohmi = clovek alebo hotova vec, na ktoru sa detekcia zamkla. */
+.lock {
+  position: absolute;
+  border: 2px solid var(--signal);
+}
+
+.lock::before {
+  --c: linear-gradient(var(--signal), var(--signal));
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background:
+    var(--c) left top / 18px 5px,
+    var(--c) left top / 5px 18px,
+    var(--c) right top / 18px 5px,
+    var(--c) right top / 5px 18px,
+    var(--c) left bottom / 18px 5px,
+    var(--c) left bottom / 5px 18px,
+    var(--c) right bottom / 18px 5px,
+    var(--c) right bottom / 5px 18px;
+  background-repeat: no-repeat;
+}
+
+/* Prerusovany ramcek = agenti alebo vec, ktora este nie je hotova. Ciarky bezia, lebo sa na tom pracuje. */
+.dash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.dash rect {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2.5;
+  stroke-dasharray: 9 7;
+  animation: v-ants 1.3s linear infinite;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: stretch;
+  background: var(--signal);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.25;
+  transform: translate(var(--mx, 0), var(--my, 0));
+  transition: transform 0.4s var(--ease), background-color 0.2s, color 0.2s;
+}
+
+.btn > span {
+  align-self: center;
+  padding: 18px 20px 18px 26px;
+}
+
+.btn > i {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  border-left: 1px solid rgb(10 10 11 / 0.18);
+}
+
+.btn svg {
+  width: 20px;
+  transition: transform 0.35s var(--ease);
+}
+
+.btn:hover {
+  background: var(--paper);
+}
+
+.btn:hover svg {
+  transform: translateX(5px);
+}
+
+.btn--ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--ink > i {
+  border-left-color: rgb(250 250 250 / 0.22);
+}
+
+.btn--ink:hover {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.ulink {
+  display: inline-block;
+  padding: 6px 0;
+  font-weight: 600;
+  background: linear-gradient(var(--signal), var(--signal)) left bottom / 100% 2px no-repeat;
+  transition: background-size 0.35s var(--ease), color 0.2s;
+}
+
+.ulink:hover {
+  background-size: 100% 100%;
+  color: var(--ink);
+}
+
+/* Zaber: fotka ako obraz z kamery, cez nu prejde skener a zamkne sa detekcia. */
+.shot {
+  position: relative;
+}
+
+.shot-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.shot-photo img {
+  object-fit: cover;
+  filter: saturate(0.92) contrast(1.04);
+  transform: translateY(var(--py, 0)) scale(1.08);
+}
+
+.shot-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.shot-shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+}
+
+.shot-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--signal);
+  box-shadow: 0 0 22px 3px rgb(255 214 10 / 0.5);
+  opacity: 0;
+}
+
+.shot-scan::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 130px;
+  background: linear-gradient(0deg, rgb(255 214 10 / 0.16), rgb(255 214 10 / 0));
+}
+
+.shot-agents {
+  position: absolute;
+}
+
+@keyframes v-scan {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  10%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes v-lock {
+  0% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Ziva detekcia sa obcas o pixel prestavi. */
+@keyframes v-jitter {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  47% {
+    translate: 1px -1px;
+  }
+  49% {
+    translate: -1px 1px;
+  }
+  51% {
+    translate: 0 0;
+  }
+}
+
+@keyframes v-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes v-ants {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes v-flow {
+  to {
+    background-position: 0 14px;
+  }
+}
+
+@keyframes v-rise {
+  from {
+    transform: translateY(112%);
+  }
+}
+
+@keyframes v-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes v-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Objavenie pri skrolovani (useMotion prida .in). data-rv="mark" len oznaci, ze prvok je v zabere. */
+.js [data-rv]:not([data-rv="mark"]) {
+  opacity: 0;
+}
+
+.js [data-rv].in:not([data-rv="mark"]) {
+  opacity: 1;
+  animation: v-up 0.85s var(--ease) var(--d, 0ms) backwards;
+}
+
+/* ---------- Hlavicka ---------- */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.nav.is-solid {
+  background: rgb(10 10 11 / 0.84);
+  border-bottom-color: var(--line);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.nav.is-open {
+  background: var(--ink);
+  border-bottom-color: transparent;
+}
+
+.nav-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84px;
+  transition: height 0.35s var(--ease);
+}
+
+.nav.is-solid .nav-in {
+  height: 66px;
+}
+
+.nav-logo {
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.nav-logo span {
+  color: var(--ash);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.nav-link {
+  position: relative;
+  padding: 6px 0;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-lang {
+  display: inline-flex;
+  border: 1px solid rgb(250 250 250 / 0.28);
+  font: 600 12px/1 var(--mono);
+  cursor: pointer;
+}
+
+.nav-lang span {
+  padding: 8px 9px;
+  color: var(--ash);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-lang span.on {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  background: var(--signal);
+  color: var(--ink);
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+
+.nav-cta svg {
+  width: 16px;
+  transition: transform 0.3s var(--ease);
+}
+
+.nav-cta:hover {
+  background: var(--paper);
+}
+
+.nav-cta:hover svg {
+  transform: translateX(4px);
+}
+
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  cursor: pointer;
+}
+
+.nav-burger i {
+  width: 24px;
+  height: 2px;
+  background: var(--paper);
+  transition: transform 0.35s var(--ease);
+}
+
+.nav.is-open .nav-burger i:first-child {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+.nav.is-open .nav-burger i:last-child {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+.nav-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 104px var(--gut) 30px;
+  background: var(--ink);
+  overflow-y: auto;
+  animation: v-fade 0.25s ease both;
+}
+
+.nav-menu-link {
+  display: block;
+  padding: 9px 0;
+  font-weight: 800;
+  font-stretch: 108%;
+  font-size: clamp(1.9rem, 9vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  animation: v-up 0.6s var(--ease) calc(var(--i) * 55ms + 80ms) both;
+}
+
+.nav-menu .btn {
+  justify-content: space-between;
+  animation: v-up 0.6s var(--ease) 0.4s both;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+}
+
+.hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: var(--hero-h);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 3;
+  align-self: center;
+  padding: 124px 0 52px;
+  margin-right: -90px;
+}
+
+.hero-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ash);
+  animation: v-up 0.8s var(--ease) both;
+}
+
+.hero-name::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: var(--signal);
+}
+
+.hero-h1 {
+  margin-bottom: 30px;
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(2.5rem, 4.72vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.hero-line {
+  display: block;
+  overflow: clip;
+  padding: 0.1em 0 0.12em;
+  margin: -0.1em 0 -0.12em;
+}
+
+.hero-line > span {
+  display: block;
+  animation: v-rise 0.95s var(--ease) calc(var(--i) * 95ms + 60ms) both;
+}
+
+.hero-sub {
+  max-width: 31em;
+  margin-bottom: 38px;
+  font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+  line-height: 1.5;
+  color: var(--ash);
+  animation: v-up 0.8s var(--ease) 0.42s both;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 34px;
+  animation: v-up 0.8s var(--ease) 0.54s both;
+}
+
+.hero-shot {
+  height: var(--hero-h);
+  aspect-ratio: 2 / 3;
+  align-self: start;
+}
+
+.hero-shot .shot-photo {
+  animation: v-fade 1.1s ease 0.1s both;
+}
+
+.hero-shot .shot-shade {
+  background:
+    linear-gradient(90deg, var(--ink) 0%, rgb(10 10 11 / 0.82) 12%, rgb(10 10 11 / 0) 44%),
+    linear-gradient(0deg, var(--ink) 0%, rgb(10 10 11 / 0) 24%),
+    linear-gradient(180deg, rgb(10 10 11 / 0.72) 0%, rgb(10 10 11 / 0) 17%);
+}
+
+.hero-shot .shot-scan {
+  animation: v-scan 1.2s cubic-bezier(0.45, 0, 0.55, 1) 0.5s both;
+}
+
+.hero-shot .lock {
+  animation: v-lock 0.6s var(--ease) 1.45s both, v-jitter 7s steps(1) 5s infinite;
+}
+
+.hero-shot .lock .tag {
+  animation: v-type 0.4s steps(14) 1.75s both;
+}
+
+.hero-shot .shot-agents {
+  animation: v-lock 0.55s var(--ease) 2.2s both;
+}
+
+.hero-shot .shot-agents .tag {
+  animation: v-type 0.4s steps(14) 2.45s both;
+}
+
+/* Dokazy */
+.proof {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 1fr 1.36fr 0.82fr 1fr;
+  gap: 0 44px;
+  padding: 34px 0 20px;
+  border-top: 1px solid var(--line);
+}
+
+.proof-item dt {
+  margin: 20px 0 14px;
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: clamp(2rem, 3.35vw, 3.05rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.proof-item dd {
+  max-width: 30ch;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ash);
+}
+
+.proof-item dd small {
+  display: block;
+  margin-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ash-2);
+}
+
+.proof-item dd a {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--paper);
+  border-bottom: 1px solid var(--ash-2);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.proof-item dd a:hover {
+  color: var(--signal);
+  border-color: var(--signal);
+}
+
+/* Maly graf nad kazdym cislom. Hodnoty sa citaju z textu dokazu. */
+.viz {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+  height: 40px;
+}
+
+.viz-bars i {
+  display: block;
+  width: var(--v);
+  height: 6px;
+  background: var(--ash-2);
+  transform-origin: left;
+}
+
+.viz-bars i.hot {
+  background: var(--signal);
+}
+
+.viz-units span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 136px;
+}
+
+.viz-units b {
+  width: 10px;
+  height: 10px;
+  background: var(--signal);
+}
+
+.viz-units em {
+  width: 10px;
+  height: 10px;
+  border: 1.5px dashed var(--signal);
+}
+
+.viz-ticks {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.viz-ticks b {
+  width: 2px;
+  height: 14px;
+  background: var(--ash);
+}
+
+.js [data-rv] .viz-bars i {
+  transform: scaleX(0);
+}
+
+.js [data-rv].in .viz-bars i {
+  transform: none;
+  transition: transform 1.1s var(--ease) calc(var(--d, 0ms) + 0.25s);
+}
+
+.js [data-rv] .viz-units > span > *,
+.js [data-rv] .viz-ticks b {
+  opacity: 0;
+}
+
+.js [data-rv].in .viz-units > span > *,
+.js [data-rv].in .viz-ticks b {
+  opacity: 1;
+  transition: opacity 0.2s linear calc(var(--d, 0ms) + 0.25s + var(--i) * 32ms);
+}
+
+/* ---------- Problem ---------- */
+
+.problem {
+  padding: clamp(110px, 14vw, 200px) 0 clamp(90px, 11vw, 160px);
+}
+
+.problem-statement {
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: clamp(2rem, 4.7vw, 4.3rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.problem-statement > span {
+  display: block;
+  text-wrap: balance;
+}
+
+/* Slova sa rozsvecuju so skrolovanim: --p (0 az 1) nastavuje useMotion. */
+.problem-statement > span > span {
+  opacity: clamp(0.16, calc(var(--p, 1) * (var(--n) + 2) - var(--i)), 1);
+  transition: opacity 0.3s linear;
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px 90px;
+  align-items: start;
+  margin-top: clamp(56px, 7vw, 100px);
+}
+
+/* Certifikat: karta lezi nakrivo, detekcia okolo nej stoji rovno. */
+.cert {
+  position: relative;
+  width: min(100%, 410px);
+  padding: 14px;
+  margin-top: 26px;
+}
+
+.cert-card {
+  padding: 32px 32px 30px;
+  background: linear-gradient(155deg, #202023, #131315 70%);
+  box-shadow: 0 50px 90px -40px #000, inset 0 1px 0 rgb(255 255 255 / 0.07);
+  transform: rotate(-1.7deg);
+  transition: transform 0.6s var(--ease);
+}
+
+.cert:hover .cert-card {
+  transform: rotate(0deg);
+}
+
+.cert .lock {
+  inset: 0;
+  pointer-events: none;
+}
+
+.js .cert:not(.in) .tag {
+  clip-path: inset(0 100% 0 0);
+}
+
+.js .cert.in .tag {
+  animation: v-type 0.4s steps(14) 0.5s both;
+}
+
+.cert-name {
+  font-size: 16px;
+  color: var(--ash);
+}
+
+.cert-level {
+  margin-top: 4px;
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.cert-score {
+  margin-top: 18px;
+  font-weight: 700;
+  font-stretch: 108%;
+  font-size: 1.4rem;
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+
+.cert-meter {
+  height: 4px;
+  margin-top: 12px;
+  background: var(--line);
+}
+
+.cert-meter i {
+  display: block;
+  height: 100%;
+  background: var(--signal);
+  transform-origin: left;
+}
+
+.js .cert .cert-meter i {
+  transform: scaleX(0);
+}
+
+.js .cert.in .cert-meter i {
+  transform: none;
+  transition: transform 1.2s var(--ease) 0.3s;
+}
+
+.cert-meta {
+  margin: 18px 0 20px;
+  font: 500 12.5px/1.6 var(--mono);
+  color: var(--ash-2);
+}
+
+.cert .ulink {
+  font-size: 16px;
+}
+
+.problem-copy p {
+  max-width: 33em;
+  font-size: clamp(1.1rem, 1.55vw, 1.38rem);
+  line-height: 1.5;
+  color: var(--ash);
+}
+
+.problem-copy .problem-question {
+  max-width: 15em;
+  margin-top: 44px;
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: clamp(1.7rem, 3.1vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--signal);
+  text-wrap: balance;
+}
+
+/* ---------- Ako to bezi u nas ---------- */
+
+.how {
+  padding: clamp(90px, 11vw, 160px) 0;
+  background: var(--coal);
+}
+
+.how .h2 {
+  margin-bottom: clamp(40px, 5vw, 68px);
+}
+
+/* Pamat je stred, procesy z nej cerpaju. Nastroje a nedokoncene veci drzia jej stlpce. */
+.how-mem,
+.how-tools,
+.how-todo {
+  --pad: 50px;
+  display: grid;
+  /* Druhy stlpec zacina vo vsetkych troch blokoch na rovnakej ciare, aj ked dva maju vnutorny okraj. */
+  grid-template-columns: calc((100% + 2 * var(--pad) - 60px) / 3 - var(--pad)) minmax(0, 1fr);
+  gap: 16px 60px;
+  align-items: baseline;
+}
+
+.how-mem {
+  position: relative;
+  padding: 46px var(--pad);
+  background: var(--ink);
+}
+
+.how-mem .lock {
+  inset: 0;
+  pointer-events: none;
+}
+
+.how-mem h3 {
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(1.7rem, 2.9vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.how-mem p {
+  max-width: 28em;
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  line-height: 1.45;
+}
+
+.how-wires {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 46px;
+}
+
+.how-wires span {
+  justify-self: center;
+  width: 2px;
+  background: repeating-linear-gradient(180deg, var(--signal) 0 7px, transparent 7px 14px);
+  background-size: 2px 14px;
+  animation: v-flow 0.9s linear infinite;
+}
+
+.how-procs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.how-proc {
+  position: relative;
+  padding: 30px 28px 34px;
+  border-left: 1px solid var(--line);
+  transition: background-color 0.3s;
+}
+
+.how-proc:first-child {
+  border-left: 0;
+}
+
+.how-proc::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -1px;
+  height: 3px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+
+.how-proc:hover {
+  background: var(--coal-2);
+}
+
+.how-proc:hover::before {
+  transform: scaleX(1);
+}
+
+.how-proc h3 {
+  margin-bottom: 12px;
+  font-weight: 700;
+  font-stretch: 108%;
+  font-size: 1.32rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.how-proc p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ash);
+}
+
+.how-tools,
+.how-todo {
+  margin-top: clamp(48px, 6vw, 76px);
+}
+
+.how-tools {
+  --pad: 0px;
+}
+
+.how-tools h3,
+.how-todo h3 {
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.how-tools li {
+  display: grid;
+  grid-template-columns: 11.5rem 1fr;
+  gap: 8px 20px;
+  align-items: baseline;
+  padding: 11px 0;
+}
+
+.how-tools-label {
+  font: 500 13px/1.4 var(--mono);
+  color: var(--ash);
+}
+
+.how-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.how-chips b {
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  background: var(--ink);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.3;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.how-chips b:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.how-todo {
+  position: relative;
+  padding: 34px var(--pad);
+}
+
+.how-todo .dash rect {
+  animation-duration: 2.6s;
+}
+
+.how-todo p {
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  line-height: 1.45;
+}
+
+.how-credit {
+  margin-top: 34px;
+  font-size: 16px;
+  color: var(--ash);
+}
+
+/* ---------- Ponuka a Pre koho (jedina svetla cast webu) ---------- */
+
+.offer {
+  padding: clamp(90px, 11vw, 160px) 0 clamp(80px, 9vw, 130px);
+}
+
+.offer-head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 56px;
+  gap: 18px 60px;
+  align-items: end;
+  margin-bottom: clamp(40px, 5vw, 68px);
+}
+
+.offer-intro {
+  max-width: 17em;
+  font-weight: 700;
+  font-stretch: 108%;
+  font-size: clamp(1.3rem, 2.3vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.offer-list {
+  border-top: 2px solid var(--ink);
+}
+
+.offer-row {
+  --bleed: min(28px, var(--gut));
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) auto;
+  gap: 14px 60px;
+  align-items: start;
+  padding: 38px 0;
+  border-bottom: 1px solid #d4d4d8;
+  transition: color 0.3s;
+}
+
+.offer-row--price {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr) auto;
+  gap: 14px 40px;
+}
+
+.offer-row:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+
+.offer-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--bleed));
+  z-index: -1;
+  background: var(--ink);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s var(--ease);
+}
+
+.offer-name {
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Cely riadok je odkaz na kontakt, citacka cita len nazov. */
+.offer-name a::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--bleed));
+}
+
+.offer-name a:focus-visible {
+  outline: none;
+}
+
+.offer-row:has(a:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.offer-text {
+  max-width: 36em;
+  font-size: clamp(1.05rem, 1.3vw, 1.18rem);
+  line-height: 1.55;
+  color: #52525b;
+  transition: color 0.3s;
+}
+
+.offer-price {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.offer-price p:first-child {
+  font-weight: 800;
+  font-stretch: 108%;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.offer-price p + p {
+  margin-top: 4px;
+  font-size: 15px;
+  color: #52525b;
+}
+
+.offer-go {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  background: var(--ink);
+  color: var(--paper);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.offer-go svg {
+  width: 20px;
+  transition: transform 0.35s var(--ease);
+}
+
+@media (hover: hover) {
+  .offer-row:hover {
+    color: var(--paper);
+  }
+
+  .offer-row:hover::before {
+    transform: scaleY(1);
+  }
+
+  .offer-row:hover .offer-text,
+  .offer-row:hover .offer-price p + p {
+    color: #d4d4d8;
+  }
+
+  .offer-row:hover .offer-go {
+    background: var(--signal);
+    color: var(--ink);
+  }
+
+  .offer-row:hover .offer-go svg {
+    transform: translateX(5px);
+  }
+}
+
+.offer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-top: 44px;
+}
+
+.offer-capacity {
+  max-width: 24em;
+  font-weight: 700;
+  font-stretch: 106%;
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.fit {
+  padding: 0 0 clamp(90px, 11vw, 160px);
+}
+
+.fit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: clamp(36px, 4.4vw, 60px);
+}
+
+.fit-card {
+  padding: clamp(26px, 3.4vw, 46px);
+  border: 2px solid var(--ink);
+}
+
+.fit-card--yes {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.fit-card h3 {
+  margin-bottom: 20px;
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.fit-card li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 16px;
+  padding: 17px 0;
+  border-top: 1px solid #d4d4d8;
+  font-size: clamp(1.02rem, 1.25vw, 1.14rem);
+  line-height: 1.5;
+  color: #3f3f46;
+}
+
+.fit-card--yes li {
+  border-top-color: rgb(250 250 250 / 0.16);
+  color: #e4e4e7;
+}
+
+.fit-card svg {
+  width: 22px;
+  margin-top: 3px;
+  color: #71717a;
+}
+
+.fit-card--yes svg {
+  color: var(--signal);
+}
+
+/* ---------- Prednasky ---------- */
+
+.talks {
+  padding: clamp(90px, 11vw, 160px) 0;
+}
+
+.talks .h2 {
+  margin-bottom: clamp(40px, 5vw, 68px);
+}
+
+.talk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 28px;
+}
+
+/* Kazda prednaska je titulny slajd. Pri ukazani sa na nu zamkne detekcia. */
+.talk-slide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  aspect-ratio: 16 / 9;
+  padding: 22px 26px 26px;
+  background: linear-gradient(155deg, #1d1d20, #121214 72%);
+  box-shadow: inset 0 0 0 1px var(--line), 0 40px 70px -50px #000;
+  transition: transform 0.5s var(--ease);
+}
+
+.talk-slide .lock {
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 0.25s, transform 0.45s var(--ease);
+  pointer-events: none;
+}
+
+.talk:hover .talk-slide {
+  transform: translateY(-6px);
+}
+
+.talk:hover .talk-slide .lock {
+  opacity: 1;
+  transform: none;
+}
+
+.talk-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 12px/1 var(--mono);
+  color: var(--ash-2);
+}
+
+.talk-chrome span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.talk-chrome span:first-child::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--signal);
+}
+
+.talk-name {
+  font-weight: 800;
+  font-stretch: 108%;
+  font-size: clamp(1.2rem, 1.72vw, 1.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.talk-text {
+  max-width: 34ch;
+  margin-top: 20px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--ash);
+}
+
+.talks-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-top: clamp(44px, 5vw, 70px);
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.talks-foot p {
+  font-size: 1.1rem;
+  color: var(--ash);
+}
+
+/* ---------- Zo zapisnika (len ked su zapisky) ---------- */
+
+.notes {
+  padding: clamp(90px, 11vw, 160px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.notes-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+/* ---------- O mne ---------- */
+
+.about {
+  padding: clamp(90px, 11vw, 160px) 0;
+  background: var(--coal);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 48px clamp(40px, 7vw, 110px);
+  align-items: center;
+}
+
+.about-shot {
+  aspect-ratio: 4 / 5;
+}
+
+.about-shot .shot-shade {
+  background: linear-gradient(0deg, rgb(18 18 20 / 0.7) 0%, rgb(18 18 20 / 0) 30%);
+}
+
+.js .about-shot .lock {
+  opacity: 0;
+}
+
+.js .about-shot.in .shot-scan {
+  animation: v-scan 1.1s cubic-bezier(0.45, 0, 0.55, 1) 0.15s both;
+}
+
+.js .about-shot.in .lock {
+  animation: v-lock 0.6s var(--ease) 0.95s both, v-jitter 7s steps(1) 5s infinite;
+}
+
+.js .about-shot.in .tag {
+  animation: v-type 0.4s steps(14) 1.25s both;
+}
+
+.about .h2 {
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+.about-text {
+  max-width: 30em;
+  font-size: clamp(1.12rem, 1.7vw, 1.45rem);
+  line-height: 1.5;
+  color: #d4d4d8;
+}
+
+/* ---------- Otazky ---------- */
+
+.faq {
+  padding: clamp(90px, 11vw, 160px) 0;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 30px 60px;
+  align-items: start;
+}
+
+.faq-grid .h2 {
+  position: sticky;
+  top: 110px;
+}
+
+.faq-list {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-item {
+  padding: 28px 0 30px;
+  border-top: 1px solid var(--line);
+}
+
+.faq-item dt {
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-stretch: 108%;
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.faq-item dd {
+  max-width: 36em;
+  font-size: clamp(1.05rem, 1.3vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--ash);
+}
+
+/* ---------- Kontakt ---------- */
+
+.contact {
+  padding: clamp(90px, 12vw, 180px) 0 clamp(70px, 8vw, 120px);
+  border-top: 1px solid var(--line);
+}
+
+.contact-title {
+  max-width: 13em;
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(2.4rem, 6.6vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* E-mail je najvacsie tlacidlo na webe. */
+.contact-mail {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  margin-top: clamp(40px, 5vw, 72px);
+  background: var(--signal);
+  color: var(--ink);
+  transition: background-color 0.25s;
+}
+
+.contact-mail > span {
+  align-self: center;
+  padding: clamp(24px, 3.4vw, 46px) clamp(18px, 3.4vw, 46px);
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: clamp(1.4rem, 5.4vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.contact-mail > i {
+  display: grid;
+  place-items: center;
+  width: clamp(52px, 9vw, 130px);
+  border-left: 1px solid rgb(10 10 11 / 0.18);
+}
+
+.contact-mail svg {
+  width: clamp(22px, 3vw, 44px);
+  transition: transform 0.4s var(--ease);
+}
+
+.contact-mail:hover {
+  background: var(--paper);
+}
+
+.contact-mail:hover svg {
+  transform: translateX(10px);
+}
+
+.contact-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-top: 28px;
+}
+
+.contact-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.1rem;
+}
+
+.contact-linkedin svg {
+  width: 20px;
+  height: 20px;
+}
+
+.contact-reply {
+  font-size: 1.05rem;
+  color: var(--ash);
+}
+
+.contact-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px 40px;
+}
+
+.contact-form-grid .contact-title {
+  margin-bottom: 40px;
+  font-size: clamp(2.2rem, 4.7vw, 4.3rem);
+}
+
+/* ---------- Paticka ---------- */
+
+.foot {
+  padding: 28px 0 34px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ash);
+}
+
+.foot-in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 30px;
+}
+
+/* ---------- Mensie obrazovky ---------- */
+
+@media (max-width: 1000px) {
+  .nav-link,
+  .nav-cta {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-burger {
+    display: flex;
+  }
+
+  /* Tablet: fotka ostava vedla textu, len je nizsia a nadpis mensi, aby sa zmestil na tri riadky. */
+  :root {
+    --hero-h: clamp(500px, calc(100svh - 190px), 560px);
+  }
+
+  .hero-h1 {
+    font-size: clamp(2rem, 4.6vw, 2.9rem);
+  }
+
+  .proof {
+    grid-template-columns: 1fr 1fr;
+    gap: 44px 32px;
+  }
+
+  .how-procs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .how-proc:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .how-proc:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .how-wires {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .how-wires span:nth-child(n + 3) {
+    display: none;
+  }
+
+  .talk-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .hero-main {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    margin-right: 0;
+    padding: 112px 0 40px;
+  }
+
+  .hero-h1 {
+    font-size: clamp(1.6rem, 8.3vw, 3.4rem);
+    font-stretch: 100%;
+  }
+
+  .hero-shot {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    margin: 20px auto 0;
+  }
+
+  .hero-shot .shot-shade {
+    background: linear-gradient(0deg, var(--ink) 0%, rgb(10 10 11 / 0) 20%);
+  }
+
+  .proof {
+    margin-top: 40px;
+  }
+
+  .problem-grid,
+  .how-mem,
+  .how-tools,
+  .how-todo,
+  .offer-head,
+  .fit-grid,
+  .about-grid,
+  .faq-grid,
+  .contact-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .how-mem,
+  .how-todo {
+    --pad: 24px;
+    padding-block: 30px;
+  }
+
+  .problem-copy {
+    order: -1;
+  }
+
+  .how-tools li {
+    grid-template-columns: 1fr;
+  }
+
+  .offer-row,
+  .offer-row--price {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px 20px;
+    padding: 30px 0;
+  }
+
+  .offer-name {
+    align-self: center;
+  }
+
+  .offer-go {
+    grid-area: 1 / 2;
+    width: 46px;
+    height: 46px;
+  }
+
+  .offer-text,
+  .offer-price {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .faq-grid .h2 {
+    position: static;
+  }
+
+  .about-shot {
+    width: 100%;
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 560px) {
+  .proof,
+  .how-procs,
+  .talk-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .how-proc {
+    border-left: 0;
+  }
+
+  .how-proc:nth-child(n + 2) {
+    border-top: 1px solid var(--line);
+  }
+
+  .how-wires {
+    grid-template-columns: 1fr;
+  }
+
+  .how-wires span:nth-child(n + 2) {
+    display: none;
+  }
+
+  .hero-cta .btn,
+  .offer-foot .btn,
+  .talks-foot .btn {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .detect {
-    animation: none;
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js [data-rv]:not([data-rv="mark"]),
+  .js .about-shot .lock,
+  .js [data-rv] .viz-units > span > *,
+  .js [data-rv] .viz-ticks b {
+    opacity: 1;
+  }
+
+  .js [data-rv] .viz-bars i,
+  .js .cert .cert-meter i {
+    transform: none;
+  }
+
+  .js .cert:not(.in) .tag {
+    clip-path: none;
   }
 }

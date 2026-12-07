@@ -17,7 +17,7 @@ export default function NotesIndex() {
 
   return (
     <section className="pt-28 lg:pt-36 pb-24 lg:pb-32">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="site-wrap">
         <h1 className="text-[clamp(1.9rem,8.4vw,4rem)] font-bold leading-[1.04] tracking-[-0.03em] mb-6">
           {t.notes.title}
         </h1>

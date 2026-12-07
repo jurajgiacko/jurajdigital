@@ -1,49 +1,56 @@
 "use client";
 
 import { useLanguage } from "./LanguageProvider";
+import Tag from "./Tag";
 
 export default function Problem() {
   const { t } = useLanguage();
   const cert = t.problem.cert;
 
+  // Slova nadpisu sa rozsvecuju so skrolovanim, kazde ma svoje poradie.
+  const split = t.problem.headline.map((line) => line.split(" "));
+  const before = (l: number) => split.slice(0, l).reduce((n, words) => n + words.length, 0);
+  const lines = split.map((words, l) => ({ words, start: before(l) }));
+  const count = before(split.length);
+
   return (
-    <section className="py-24 lg:py-36">
-      <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl sm:text-5xl font-bold leading-[1.08] tracking-[-0.025em]">
-          {t.problem.headline.map((line) => (
-            <span key={line} className="block">
-              {line}
+    <section className="problem">
+      <div className="site-wrap">
+        <h2 className="problem-statement" data-lit style={{ ["--n" as string]: count }}>
+          {lines.map(({ words, start }, l) => (
+            <span key={l}>
+              {words.map((word, i) => (
+                <span key={i} style={{ ["--i" as string]: start + i }}>
+                  {word}{" "}
+                </span>
+              ))}
             </span>
           ))}
         </h2>
-        <div className="grid lg:grid-cols-12 gap-x-10 mt-12 lg:mt-16">
+
+        <div className="problem-grid">
           {/* Certifikat ako vlastna karta, bez loga Aibility (to az po ich suhlase). */}
-          <div className="lg:col-span-4 order-last lg:order-first mt-16 lg:mt-0">
-            <div className="relative border-3 border-signal p-6 mt-7 max-w-[22rem]">
-              <span className="detect-tag">{cert.tag}</span>
-              <p className="text-ash">{t.hero.name}</p>
-              <p className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">
-                {cert.level}
-              </p>
-              <p className="mt-4 text-2xl font-bold tracking-tight text-signal tabular-nums">
-                {cert.score}
-              </p>
-              <p className="mt-4 text-sm text-ash leading-relaxed">{cert.meta}</p>
-              <a
-                href={cert.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block mt-5 font-medium underline underline-offset-4 hover:text-signal transition-colors"
-              >
-                {cert.verify} →
+          <div className="cert" data-rv>
+            <div className="cert-card">
+              <p className="cert-name">{t.hero.name}</p>
+              <p className="cert-level">{cert.level}</p>
+              <p className="cert-score">{cert.score}</p>
+              <div className="cert-meter" aria-hidden="true">
+                <i />
+              </div>
+              <p className="cert-meta">{cert.meta}</p>
+              <a href={cert.href} target="_blank" rel="noopener noreferrer" className="ulink">
+                {cert.verify}
               </a>
             </div>
+            <div className="lock">
+              <Tag label={cert.tag} />
+            </div>
           </div>
-          <div className="lg:col-span-8">
-            <p className="text-lg sm:text-xl text-ash leading-relaxed max-w-[38rem]">
-              {t.problem.text}
-            </p>
-            <p className="mt-10 text-2xl sm:text-3xl font-bold tracking-tight text-signal max-w-[38rem]">
+
+          <div className="problem-copy">
+            <p data-rv>{t.problem.text}</p>
+            <p className="problem-question" data-rv>
               {t.problem.question}
             </p>
           </div>
